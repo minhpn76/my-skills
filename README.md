@@ -6,13 +6,13 @@ Set up the Claude Code toolkit on a new machine with one command.
 
 - macOS with [Homebrew](https://brew.sh). The script installs everything else from the `Brewfile` (git, gh, jq, node, rtk).
 - [Claude Code](https://claude.com/claude-code) installed and signed in (`claude` works in a terminal).
-- For the `ai-sdlc` profile only: an SSH key added to GitHub with access to the private AI-SDLC repo.
+- An SSH key added to GitHub with access to the private my-skills and AI-SDLC repos.
   Check with `ssh -T git@github.com`.
 
 ## Quick start
 
 ```bash
-git clone <this-repo-url> ~/my-skills && cd ~/my-skills
+git clone git@github.com:minhpn76/my-skills.git ~/my-skills && cd ~/my-skills
 ./install.sh --dry-run            # preview every command first
 ./install.sh                      # core only
 ./install.sh frontend backend     # core + extra profiles
