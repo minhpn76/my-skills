@@ -1,0 +1,3 @@
+# AI-SDLC kit (private, needs a GitHub SSH key). Cloned to ~/.ai-sdlc, then per project:
+#   ~/.ai-sdlc/kit/install.sh /path/to/project
+repo   git@github.com:minhpn76/AI-SDLC.git  ai-sdlc

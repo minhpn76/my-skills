@@ -1,0 +1,7 @@
+# React / Next.js
+skill vercel-labs/agent-skills vercel-react-best-practices
+skill vercel-labs/agent-skills vercel-composition-patterns
+skill deckardger/tanstack-agent-skills tanstack-query-best-practices
+skill tanstack-skills/tanstack-skills tanstack-table
+skill pproenca/dot-skills react-hook-form
+rule  vercel-react-best-practices.md

@@ -1,0 +1,9 @@
+# Always installed. One line each: plugin <name@marketplace> <github-repo> | skill <github-repo> <skill-name> | rule <file in rules/>
+plugin caveman@caveman                      JuliusBrussee/caveman
+plugin mattpocock-skills@mattpocock         mattpocock/skills
+plugin pstack@cursor-plugins                cursor/plugins
+plugin superpowers@superpowers-marketplace  obra/superpowers-marketplace
+plugin claude-mem@thedotmack                thedotmack/claude-mem
+skill  vercel-labs/skills find-skills
+rule   karpathy.md
+# plugin ponytail@ponytail                  DietrichGebert/ponytail   # overlaps caveman + karpathy, pick one

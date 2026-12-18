@@ -1,0 +1,5 @@
+# Design
+plugin impeccable@impeccable                pbakaus/impeccable
+plugin taste-skill@taste-skill              Leonxlnx/taste-skill
+plugin figma@claude-plugins-official        anthropics/claude-plugins-official
+skill  anthropics/skills frontend-design

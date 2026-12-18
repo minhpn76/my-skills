@@ -1,0 +1,4 @@
+# Backend: NestJS + Python
+plugin nestjs@nestjs                        nestjs/agent-skills    # official NestJS: setup, auth, data, tests, production
+skill  kadajett/agent-nestjs-skills nestjs-best-practices          # architecture/DI/security rules for writing & review (33K installs)
+plugin python-development@claude-code-workflows  wshobson/agents   # Python 3.12+, FastAPI, Django, async, uv, pytest
