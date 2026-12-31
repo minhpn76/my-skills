@@ -47,7 +47,8 @@ for p in "${PROFILES[@]}"; do
     case "$kind" in
       ""|\#*) ;;
       plugin) add_marketplace "${a#*@}" "$b"; run claude plugin install "$a" --scope user ;;
-      skill)  run npx -y skills add "$a" -s "$b" -g -a claude-code -y ;;
+      skill)  [ "$a" = . ] && a="$ROOT"   # "." = this repo's skills/
+              run npx -y skills add "$a" -s "$b" -g -a claude-code -y ;;
       repo)   if [ -d "$HOME/.$b/.git" ]; then run git -C "$HOME/.$b" pull --ff-only
               else run git clone "$a" "$HOME/.$b"; fi ;;
       rule)   run mkdir -p "$CLAUDE_DIR/rules"

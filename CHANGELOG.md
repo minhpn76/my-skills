@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - `CHANGELOG.md`.
+- `skills/project-setup`: writes `CLAUDE.md`, rules, four project skills and a check hook into one project, plus a script that keeps a claude.ai design and its local copy equal. Installed by `core`.
+- `skill . <name>` in a profile installs a skill from this repo's `skills/`.
 
 ## [1.0.0] - 2026-12-18
 

@@ -5,5 +5,6 @@ plugin pstack@cursor-plugins                cursor/plugins
 plugin superpowers@superpowers-marketplace  obra/superpowers-marketplace
 plugin claude-mem@thedotmack                thedotmack/claude-mem
 skill  vercel-labs/skills find-skills
+skill  . project-setup                      # skills/project-setup: standards for one project
 rule   karpathy.md
 # plugin ponytail@ponytail                  DietrichGebert/ponytail   # overlaps caveman + karpathy, pick one

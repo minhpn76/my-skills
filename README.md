@@ -25,7 +25,7 @@ git clone git@github.com:minhpn76/my-skills.git ~/my-skills && cd ~/my-skills
 
 | Profile | Installs |
 |---|---|
-| `core` (always) | plugins: caveman, mattpocock-skills, pstack, superpowers, claude-mem · skill: find-skills · rule: karpathy · plus RTK and its hook |
+| `core` (always) | plugins: caveman, mattpocock-skills, pstack, superpowers, claude-mem · skills: find-skills, project-setup (this repo) · rule: karpathy · plus RTK and its hook |
 | `frontend` | skills: vercel-react-best-practices, vercel-composition-patterns, tanstack-query-best-practices, tanstack-table, react-hook-form · rule: vercel-react-best-practices |
 | `backend` | plugins: nestjs (official), python-development · skill: nestjs-best-practices |
 | `design` | plugins: impeccable, taste-skill, figma · skill: frontend-design |
@@ -41,6 +41,26 @@ git clone git@github.com:minhpn76/my-skills.git ~/my-skills && cd ~/my-skills
 | Skills | `~/.agents/skills/`, linked into `~/.claude/skills/` by `npx skills` |
 | Rules | `~/.claude/rules/` (Claude Code loads every `.md` there in every session) |
 | Repos | `~/.<name>`, e.g. `~/.ai-sdlc` |
+
+## Set up a project
+
+`project-setup` gives one project the way of working used in the others: design first, then the API, then the UI, then proof.
+Open Claude Code in the project and run:
+
+```
+/project-setup
+```
+
+It reads the project, asks at most one round of questions, then writes into that project:
+
+- `CLAUDE.md`: folders, which skill to read for which work, the commands that must pass.
+- `docs/rules/`: the design is the source of truth; names in code are English.
+- `.claude/skills/`: `code-structure`, `page-sync`, `implementing-api`, `react-standards`, filled in with the project's real paths.
+- `sync-design.mjs`, when the design is on claude.ai: copies the design into the project each time Claude updates it, and lists the screens whose code is behind.
+- `.claude/hooks/` and `.claude/settings.json`: format each file Claude writes and report files over 400 lines or 10 props.
+
+Existing files are merged, not replaced. Pieces the project has no use for are left out. Run it again later to bring in new rules.
+Change the rules for future projects in `skills/project-setup/templates/`.
 
 ## AI-SDLC
 
@@ -81,13 +101,14 @@ Each profile is a plain text file, one item per line:
 
 ```
 plugin <name@marketplace> <github-repo>   # Claude Code plugin
-skill  <github-repo> <skill-name>         # installed via `npx skills`
+skill  <github-repo> <skill-name>         # installed via `npx skills`; "." means skills/ in this repo
 repo   <git-url> <name>                   # cloned to ~/.<name>, pulled on re-run
 rule   <file in rules/>                   # copied to ~/.claude/rules/
 ```
 
 - New item: add a line. Comment one out with `#` to skip it.
 - New group: create `profiles/<name>.txt`, then `./install.sh <name>`.
+- New skill of your own: create `skills/<name>/SKILL.md`, then add `skill . <name>` to a profile.
 - New rule: put the `.md` file in `rules/` and add a `rule` line to a profile.
 
 Removing a line does not uninstall anything. Uninstall by hand with `claude plugin uninstall <name@marketplace>`,

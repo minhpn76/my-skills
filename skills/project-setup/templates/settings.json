@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-component-rules.mjs\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__claude-artifacts__(publish_files|edit_version|list_files)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/skills/page-sync/scripts/sync-design.mjs\" --hook",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
